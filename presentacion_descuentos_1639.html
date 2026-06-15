@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descuentos en contratos — Mesa de definición · Junio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #1A2B3C;
+  --blue: #185FA5;
+  --blue-light: #E6F1FB;
+  --blue-mid: #B5D4F4;
+  --orange: #D85A30;
+  --orange-light: #FAECE7;
+  --orange-mid: #F5C4B3;
+  --green: #2E6B0A;
+  --green-light: #EAF3DE;
+  --green-mid: #C0DD97;
+  --red: #A32D2D;
+  --red-light: #FCEBEB;
+  --red-mid: #F7C1C1;
+  --amber: #BA7517;
+  --amber-light: #FEF3DC;
+  --gray-bg: #F5F4F0;
+  --gray-border: #E0DED8;
+  --gray-text: #6B6960;
+  --text: #1A1A18;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gray-bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 32px 16px 60px;
+}
+.deck { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+/* NAV */
+.nav { background: var(--navy); border-radius: var(--radius-lg); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 12px; z-index: 10; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+.nav h1 { font-size: 14px; font-weight: 500; color: #fff; }
+.nav .meta { font-size: 11px; color: #7FA8C9; font-family: 'DM Mono', monospace; }
+.nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-pill { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: rgba(255,255,255,0.08); color: #B5D4F4; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; }
+.nav-pill:hover { background: rgba(255,255,255,0.15); }
+
+/* SECTION WRAPPER */
+.section { background: #fff; border: 0.5px solid var(--gray-border); border-radius: var(--radius-lg); overflow: hidden; }
+.section-header { padding: 16px 24px 0; display: flex; align-items: center; gap: 10px; }
+.section-num { font-size: 11px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--gray-text); letter-spacing: 0.06em; }
+.section-title { font-size: 15px; font-weight: 600; color: var(--navy); }
+.section-body { padding: 16px 24px 24px; }
+.divider { border: none; border-top: 0.5px solid var(--gray-border); margin: 14px 0; }
+
+/* HIGHLIGHT */
+.highlight { background: var(--navy); color: #fff; border-radius: var(--radius-lg); padding: 20px 24px; }
+.highlight h2 { font-size: 14px; font-weight: 500; color: #7FA8C9; margin-bottom: 6px; }
+.highlight p { font-size: 13px; color: #C8D8E8; line-height: 1.6; }
+.highlight strong { color: #fff; }
+
+/* ALERT */
+.alert { display: flex; gap: 12px; padding: 14px 18px; border-radius: var(--radius); border: 1px solid; margin-bottom: 14px; }
+.alert-red { background: var(--red-light); border-color: var(--red-mid); }
+.alert-blue { background: var(--blue-light); border-color: var(--blue-mid); }
+.alert-green { background: var(--green-light); border-color: var(--green-mid); }
+.alert-amber { background: var(--amber-light); border-color: #F0D080; }
+.alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.alert-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.alert-red .alert-title { color: var(--red); }
+.alert-blue .alert-title { color: var(--blue); }
+.alert-green .alert-title { color: var(--green); }
+.alert-amber .alert-title { color: var(--amber); }
+.alert-body { font-size: 12px; color: var(--gray-text); line-height: 1.5; }
+
+/* STATS */
+.stat-grid { display: grid; gap: 10px; }
+.stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.stat-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.stat { background: var(--gray-bg); border: 0.5px solid var(--gray-border); border-radius: var(--radius); padding: 14px 16px; text-align: center; }
+.stat-num { font-size: 26px; font-weight: 600; margin-bottom: 2px; }
+.stat-label { font-size: 11px; color: var(--gray-text); line-height: 1.4; }
+
+/* BARS */
+.bar-wrap { margin-bottom: 10px; }
+.bar-label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 5px; }
+.bar-label-left { font-weight: 500; }
+.bar-label-right { font-weight: 600; }
+.bar-track { height: 30px; background: var(--gray-bg); border-radius: 6px; overflow: hidden; display: flex; border: 0.5px solid var(--gray-border); }
+.bar-fill { height: 100%; display: flex; align-items: center; padding: 0 10px; font-size: 11px; font-weight: 500; color: white; white-space: nowrap; }
+.bar-rest { flex: 1; display: flex; align-items: center; padding-left: 10px; font-size: 11px; color: var(--gray-text); }
+
+/* GRID 2 COL */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* TABLE */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tbl th { background: var(--navy); color: #B5D4F4; padding: 8px 12px; text-align: left; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; }
+.tbl td { padding: 8px 12px; border-bottom: 0.5px solid var(--gray-border); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:nth-child(even) td { background: #FAFAF8; }
+
+/* TYPE CARDS */
+.type-card { border-radius: var(--radius); padding: 16px; border: 1px solid; }
+.type-a { background: var(--blue-light); border-color: var(--blue-mid); }
+.type-b { background: var(--green-light); border-color: var(--green-mid); }
+.type-c { background: var(--amber-light); border-color: #F0D080; }
+.type-tag { display: inline-block; font-size: 10px; font-weight: 600; font-family: 'DM Mono', monospace; padding: 2px 8px; border-radius: 20px; margin-bottom: 8px; letter-spacing: 0.06em; }
+.type-a .type-tag { background: var(--blue); color: white; }
+.type-b .type-tag { background: var(--green); color: white; }
+.type-c .type-tag { background: var(--amber); color: white; }
+.type-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.type-a .type-title { color: var(--blue); }
+.type-b .type-title { color: var(--green); }
+.type-c .type-title { color: var(--amber); }
+.type-desc { font-size: 12px; color: var(--gray-text); line-height: 1.5; }
+
+/* PHASE */
+.phase { border-radius: var(--radius); padding: 16px; border-left: 3px solid; }
+.phase-1 { background: var(--orange-light); border-color: var(--orange); }
+.phase-2 { background: var(--blue-light); border-color: var(--blue); }
+.phase-tag { font-size: 10px; font-weight: 600; font-family: 'DM Mono', monospace; letter-spacing: 0.06em; margin-bottom: 6px; }
+.phase-1 .phase-tag { color: var(--orange); }
+.phase-2 .phase-tag { color: var(--blue); }
+.phase-title { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.phase-list { font-size: 12px; color: var(--gray-text); line-height: 1.8; padding-left: 16px; }
+.phase-list li { list-style: disc; }
+
+/* DECISION TABLE */
+.decision { background: var(--gray-bg); border: 0.5px solid var(--gray-border); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 10px; }
+.decision-num { font-size: 11px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--orange); background: var(--orange-light); padding: 2px 8px; border-radius: 20px; flex-shrink: 0; margin-top: 1px; }
+.decision-text { font-size: 12px; color: var(--text); line-height: 1.5; }
+
+/* PILL */
+.pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+.pill-red { background: var(--red-light); color: var(--red); }
+.pill-green { background: var(--green-light); color: var(--green); }
+.pill-blue { background: var(--blue-light); color: var(--blue); }
+.pill-orange { background: var(--orange-light); color: var(--orange); }
+.pill-navy { background: rgba(26,43,60,0.08); color: var(--navy); }
+
+/* FLOW */
+.flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.flow-node { border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 500; text-align: center; flex-shrink: 0; }
+.flow-arrow { color: var(--gray-text); font-size: 16px; }
+
+/* FOOTER */
+.footer { background: var(--navy); border-radius: var(--radius-lg); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+.footer p { font-size: 11px; color: #7FA8C9; font-family: 'DM Mono', monospace; }
+.footer .badge { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; background: var(--orange); color: white; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- NAV -->
+<div class="nav">
+  <div>
+    <div class="meta">VDPMDN-120 · Mesa de definición · Junio 2026</div>
+    <h1>Descuentos en contratos — ERP / Tienda / CRM</h1>
+  </div>
+</div>
+
+<!-- 1. EL PROBLEMA HOY -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">El problema hoy</span>
+  </div>
+  <div class="section-body">
+
+    <div class="alert alert-red">
+      <span class="alert-icon">⚠️</span>
+      <div>
+        <div class="alert-title">Hoy existen dos promesas comerciales distintas para el mismo usuario</div>
+        <div class="alert-body">Si el ejecutivo negocia por CRM, el descuento queda en el contrato y el cliente siempre paga lo acordado. Si el cliente compra en tienda, el descuento aplica solo al pago de hoy — en la renovación se cobra precio lista sin aviso.</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div style="font-size:11px; font-weight:600; color:var(--blue); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Venta por CRM · Factura manual</div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:6px;">
+          <div class="flow-node" style="background:var(--blue-light); color:var(--blue); width:100%;">Ejecutivo negocia descuento</div>
+          <div class="flow-arrow" style="padding-left:20px;">↓</div>
+          <div class="flow-node" style="background:var(--blue-light); color:var(--blue); width:100%;">Se emite factura con precio ajustado</div>
+          <div class="flow-arrow" style="padding-left:20px;">↓</div>
+          <div class="flow-node" style="background:var(--green-light); color:var(--green); width:100%; border:1px solid var(--green-mid);">✓ Descuento queda en el contrato</div>
+          <div class="flow-arrow" style="padding-left:20px;">↓</div>
+          <div class="flow-node" style="background:var(--green-light); color:var(--green); width:100%; border:1px solid var(--green-mid);">Renovaciones respetan el precio acordado</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:600; color:var(--orange); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Venta por tienda digital</div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:6px;">
+          <div class="flow-node" style="background:var(--orange-light); color:var(--orange); width:100%;">Cliente aplica cupón en checkout</div>
+          <div class="flow-arrow" style="padding-left:20px;">↓</div>
+          <div class="flow-node" style="background:var(--orange-light); color:var(--orange); width:100%;">Pago inicial correcto con descuento</div>
+          <div class="flow-arrow" style="padding-left:20px;">↓</div>
+          <div class="flow-node" style="background:var(--red-light); color:var(--red); width:100%; border:1px solid var(--red-mid);">✗ Descuento NO persiste al contrato</div>
+          <div class="flow-arrow" style="padding-left:20px;">↓</div>
+          <div class="flow-node" style="background:var(--red-light); color:var(--red); width:100%; border:1px solid var(--red-mid);">Renovación cobra precio lista → reclamo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="alert alert-amber">
+      <span class="alert-icon">💡</span>
+      <div>
+        <div class="alert-title">Por qué el ejecutivo prefiere la vía manual</div>
+        <div class="alert-body">En CRM el descuento va embebido en el precio de la factura y el contrato lo hereda sin fricción. En tienda el cupón es una capa sobre el precio lista que hoy se pierde en la renovación. Esa asimetría es lo que empuja al equipo comercial a preferir el proceso manual.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 2. IMPACTO EN NÚMEROS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Impacto en números — Enero a Junio 2026</span>
+  </div>
+  <div class="section-body">
+
+    <div class="stat-grid stat-grid-4" style="margin-bottom:14px;">
+      <div class="stat">
+        <div class="stat-num" style="color:var(--orange);">6</div>
+        <div class="stat-label">correcciones manuales<br>solo esta semana</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="color:var(--blue);">989</div>
+        <div class="stat-label">operaciones totales<br>Ene–May 2026</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="color:var(--green);">880</div>
+        <div class="stat-label">activaciones<br>descuento persistía ✓</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="color:var(--red);">109</div>
+        <div class="stat-label">compras<br>sin persistencia ✗</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div style="font-size:11px; font-weight:600; color:var(--gray-text); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">Antes de junio — modelo anterior</div>
+        <div class="bar-wrap">
+          <div class="bar-label"><span class="bar-label-left" style="color:var(--green);">Activaciones → descuento al contrato</span><span class="bar-label-right">89%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:89%;background:var(--green);">880 oper. ✓</div></div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-label"><span class="bar-label-left" style="color:var(--orange);">Compras → solo primer mes</span><span class="bar-label-right">11%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--orange);min-width:40px;">✗</div><div class="bar-rest">109 oper.</div></div>
+        </div>
+        <p style="font-size:11px; color:var(--gray-text); margin-top:6px;">Problema acotado al 11%.</p>
+        <br><span class="pill pill-green">Mayoritariamente controlado</span>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:600; color:var(--red); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">Desde junio — modelo nuevo (AHORA)</div>
+        <div class="bar-wrap">
+          <div class="bar-label"><span class="bar-label-left" style="color:var(--red);">Todo pasa a "compra" → sin persistencia</span><span class="bar-label-right">100%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--red);">100% sin persistencia de descuento ✗</div></div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-label"><span class="bar-label-left" style="color:var(--green);">Activaciones con regla correcta</span><span class="bar-label-right">0%</span></div>
+          <div class="bar-track"><div class="bar-rest" style="padding-left:12px;">Este modelo ya no existe</div></div>
+        </div>
+        <p style="font-size:11px; color:var(--red); margin-top:6px;">Cada cliente que renueve desde hoy es un riesgo.</p>
+        <br><span class="pill pill-red">Problema exponencial</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="alert alert-red">
+      <span class="alert-icon">📈</span>
+      <div>
+        <div class="alert-title">Si no se unifica la regla, el volumen de venta manual en CRM seguirá siendo el preferido</div>
+        <div class="alert-body">Mientras la tienda no garantice que el descuento persista al contrato, el ejecutivo va a preferir la factura manual — porque es más fácil de explicar y de sostener frente al cliente. Eso impide que la tienda crezca como canal y concentra el volumen en un proceso que no escala.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;">
+      <div style="font-size:11px; font-weight:600; color:var(--gray-text); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">Ejemplo del impacto en renovación (referencia: 2 UF mensuales, 20% descuento)</div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Modalidad</th><th>Pago inicial (con dscto. 20%)</th><th>Renovación actual (precio lista)</th><th>Diferencia</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Anual (12 meses)</td><td style="color:var(--green); font-weight:500;">19,2 UF</td><td style="color:var(--red); font-weight:500;">24 UF</td><td style="color:var(--red);">+4,8 UF sin aviso</td></tr>
+          <tr><td>Mensual</td><td style="color:var(--green); font-weight:500;">1,6 UF/mes</td><td style="color:var(--red); font-weight:500;">2 UF/mes</td><td style="color:var(--red);">+0,4 UF/mes sin aviso</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- 3. OBJETIVO -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">Objetivo — Unificar la experiencia entre CRM y tienda</span>
+  </div>
+  <div class="section-body">
+
+    <div class="highlight" style="margin-bottom:14px;">
+      <h2>La propuesta no es "descuentos permanentes para todos"</h2>
+      <p>Es que <strong>la regla de negociación sea idéntica</strong> independiente del canal. El ejecutivo que vende por CRM y el cliente que compra en tienda deben tener acceso al mismo tipo de condición comercial, con la misma trazabilidad y la misma gobernanza. Hoy eso no existe — y esa brecha es lo que genera los reclamos, las correcciones manuales y la preferencia por el canal manual.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="alert alert-blue">
+        <span class="alert-icon">🎯</span>
+        <div>
+          <div class="alert-title">Lo que debe ser igual en ambos canales</div>
+          <div class="alert-body">
+            · Mismos tipos de descuento disponibles<br>
+            · Misma gobernanza (quién aprueba qué nivel)<br>
+            · Misma trazabilidad en el contrato<br>
+            · Mismo comportamiento en la renovación
+          </div>
+        </div>
+      </div>
+      <div class="alert alert-green">
+        <span class="alert-icon">✓</span>
+        <div>
+          <div class="alert-title">Lo que no cambia</div>
+          <div class="alert-body">
+            · La política de precios lista<br>
+            · El control sobre quién puede aplicar descuentos<br>
+            · La capacidad de definir descuentos temporales vs permanentes<br>
+            · El NDR medido sin distorsión
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 4. PROPUESTA: 3 TIPOS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">Propuesta — Tres tipos de descuento (motor unificado)</span>
+  </div>
+  <div class="section-body">
+
+    <div class="alert alert-blue" style="margin-bottom:14px;">
+      <span class="alert-icon">📋</span>
+      <div>
+        <div class="alert-title">Un solo modelo, aplicable en CRM y en tienda</div>
+        <div class="alert-body">El desarrollo debe permitir clasificar cada descuento en uno de tres tipos al momento de aplicarlo, determinando automáticamente su comportamiento en la renovación. Los cupones los crean solo los líderes (perfil autorizado); el ejecutivo los aplica pero no puede crearlos ni alterar sus condiciones.</div>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-bottom:14px;">
+      <div class="type-card type-a">
+        <span class="type-tag">TIPO A</span>
+        <div class="type-title">Descuento promocional</div>
+        <div class="type-desc">Vigencia definida en meses: 1, 3, 6, 9 o 12. Expira automáticamente. Al vencer, vuelve a precio lista sin intervención manual.<br><br><strong style="color:var(--blue);">Uso:</strong> campañas, captación, promociones puntuales.</div>
+      </div>
+      <div class="type-card type-b">
+        <span class="type-tag">TIPO B</span>
+        <div class="type-title">Precio negociado</div>
+        <div class="type-desc">Sin fecha de expiración. Persiste como condición permanente del contrato. Se aplica en todas las renovaciones futuras, igual que hoy en CRM.<br><br><strong style="color:var(--green);">Uso:</strong> clientes estratégicos, precios especiales por volumen o contexto.</div>
+      </div>
+      <div class="type-card type-c">
+        <span class="type-tag">TIPO C</span>
+        <div class="type-title">Solo en la compra</div>
+        <div class="type-desc">Aplica únicamente al pago en curso, una sola vez. No pasa al contrato. A diferencia del comportamiento actual, aquí es una elección explícita e informada.<br><br><strong style="color:var(--amber);">Uso:</strong> cierres puntuales sin compromiso de continuidad.</div>
+      </div>
+    </div>
+
+    <table class="tbl" style="margin-bottom:14px;">
+      <thead>
+        <tr><th>Tipo</th><th>Vigencia</th><th>Renovación</th><th>Aprobación requerida</th><th>Canal</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pill pill-blue">A — Promocional</span></td>
+          <td>1 / 3 / 6 / 9 / 12 meses</td>
+          <td>Vuelve a precio lista automáticamente</td>
+          <td>Según tope definido</td>
+          <td>CRM + Tienda</td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-green">B — Permanente</span></td>
+          <td>Sin expiración</td>
+          <td>Mantiene el descuento</td>
+          <td>Requiere aprobación explícita</td>
+          <td>CRM + Tienda</td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-orange">C — Solo compra</span></td>
+          <td>Una sola vez</td>
+          <td>Precio lista</td>
+          <td>Según tope definido</td>
+          <td>CRM + Tienda</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert alert-amber">
+      <span class="alert-icon">⚙️</span>
+      <div>
+        <div class="alert-title">Gobernanza — quién crea, quién aplica</div>
+        <div class="alert-body">Solo los líderes (perfil autorizado) pueden crear cupones y definir tipo, porcentaje y vigencia. El ejecutivo aplica el cupón generado pero no puede crearlo ni alterar sus condiciones. Todo queda registrado con trazabilidad: tipo, vigencia, monto, aprobador — para medir NDR y márgenes sin distorsión.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 5. PLAN DE TRANSICIÓN -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">Plan de transición — Dos fases</span>
+  </div>
+  <div class="section-body">
+
+    <div class="grid2">
+      <div class="phase phase-1">
+        <div class="phase-tag">FASE 1 · INMEDIATA · SIN DESARROLLO NUEVO</div>
+        <div class="phase-title">Restituir el comportamiento anterior</div>
+        <ul class="phase-list">
+          <li>Unificar bajo una sola política provisional: el descuento aplicado en tienda persiste al contrato, igual que en CRM.</li>
+          <li>Acotar con tope de descuento: por sobre cierto porcentaje, requiere aprobación.</li>
+          <li>Resultado: se eliminan los reclamos y las correcciones manuales de inmediato.</li>
+        </ul>
+      </div>
+      <div class="phase phase-2">
+        <div class="phase-tag">FASE 2 · OBJETIVO · CON DESARROLLO DEL MOTOR</div>
+        <div class="phase-title">Motor de tipos A / B / C con vigencias</div>
+        <ul class="phase-list">
+          <li>Construir el motor de tipos con vigencias y clasificación al momento de aplicar.</li>
+          <li>Incorporar gobernanza completa (topes, aprobaciones, trazabilidad).</li>
+          <li>Contratos vigentes conservan su condición pactada sin retroactividad.</li>
+          <li>Comunicar a clientes la nueva política al liberar.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="alert alert-green">
+      <span class="alert-icon">🔑</span>
+      <div>
+        <div class="alert-title">La solución ya existe — solo hay que restituirla</div>
+        <div class="alert-body">El modelo anterior (activaciones) traspasaba el descuento al contrato correctamente. La liberación de junio eliminó ese comportamiento al migrar todo a "compras". La Fase 1 no es un desarrollo nuevo — es restituir una regla que ya funcionaba.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 6. DECISIONES HOY -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <span class="section-title">Decisiones requeridas en esta mesa</span>
+  </div>
+  <div class="section-body">
+
+    <div class="alert alert-red" style="margin-bottom:14px;">
+      <span class="alert-icon">🚨</span>
+      <div>
+        <div class="alert-title">Urgencia real: 6 casos de corrección manual esta semana</div>
+        <div class="alert-body">Cliente AIR CARGO: contrató 3 usuarios a 2 UF + IVA, pagó correctamente, pero el contrato quedó registrado a 3 UF. El equipo de renovaciones está corrigiendo esto uno a uno, a mano. Con el 100% de las transacciones ahora como "compra", este volumen va a crecer con cada renovación.</div>
+      </div>
+    </div>
+
+    <div class="decision"><span class="decision-num">D1</span><div class="decision-text"><strong>Fase 1 inmediata:</strong> ¿Se aprueba restituir la persistencia de descuentos en tienda igual que CRM, con tope provisional mientras se desarrolla el motor? <span class="pill pill-red">Decisión urgente</span></div></div>
+    <div class="decision"><span class="decision-num">D2</span><div class="decision-text"><strong>Topes por rol:</strong> ¿Cuál es el porcentaje máximo de descuento que puede aplicar cada nivel (ejecutivo / líder / gerencia) sin aprobación adicional?</div></div>
+    <div class="decision"><span class="decision-num">D3</span><div class="decision-text"><strong>Períodos Tipo A:</strong> ¿Se aprueban los períodos 1 / 3 / 6 / 9 / 12 meses para descuentos promocionales, o se limita a 3 / 6 / 12?</div></div>
+    <div class="decision"><span class="decision-num">D4</span><div class="decision-text"><strong>Base instalada:</strong> ¿Qué se hace con los contratos vigentes que ya tienen descuentos permanentes aplicados por CRM? ¿Se mantienen sin retroactividad?</div></div>
+    <div class="decision"><span class="decision-num">D5</span><div class="decision-text"><strong>Esfuerzo Fase 2:</strong> Ingeniería debe confirmar factibilidad y plazo del motor de vigencias para dimensionar la duración de la Fase 1 provisional.</div></div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>VDPMDN-120 · Preparado por Carlos Migliardi · Junio 2026</p>
+  <span class="badge">Mesa de definición · 16:30 hrs</span>
+</div>
+
+</div>
+</body>
+</html>
+<!-- INSERT BEFORE CLOSING BODY TAG -->
+<script>
+// Inject section 07 before the footer
+document.addEventListener('DOMContentLoaded', function() {
+  const footer = document.querySelector('.footer');
+  const s07 = document.createElement('div');
+  s07.innerHTML = `
+<div class="section" style="margin-bottom:16px;">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <span class="section-title">UX requerido — Qué debe cambiar en cada punto de contacto</span>
+  </div>
+  <div class="section-body">
+
+    <div class="alert alert-green" style="margin-bottom:18px;">
+      <span class="alert-icon">✓</span>
+      <div>
+        <div class="alert-title">El CRM ya tiene el modelo de períodos — solo hay que homologarlo</div>
+        <div class="alert-body">El selector de 3, 6 y 12 meses con descuento por período ya existe en el CRM (2% / 4% / 8%). El trabajo no es inventar el modelo — es replicar esa lógica en la tienda y agregar la clasificación de tipo (A/B/C) en ambos canales.</div>
+      </div>
+    </div>
+
+    <!-- 3 columnas UX -->
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px;">
+
+      <!-- BO HOY vs PROPUESTO -->
+      <div>
+        <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray-text); margin-bottom:10px;">BO — Creación de cupón</div>
+
+        <div style="background:var(--red-light); border:0.5px solid var(--red-mid); border-radius:var(--radius); padding:12px; margin-bottom:8px;">
+          <div style="font-size:10px; font-weight:600; color:var(--red); font-family:'DM Mono',monospace; margin-bottom:8px;">HOY</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Nombre Descuento *</div>
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Código Descuento *</div>
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Porcentaje *</div>
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Fecha Inicio *</div>
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Fecha Final *</div>
+          </div>
+          <div style="font-size:11px; color:var(--red); margin-top:8px;">✗ Sin tipo · Sin persistencia · Sin canal</div>
+        </div>
+
+        <div style="background:var(--green-light); border:0.5px solid var(--green-mid); border-radius:var(--radius); padding:12px;">
+          <div style="font-size:10px; font-weight:600; color:var(--green); font-family:'DM Mono',monospace; margin-bottom:8px;">PROPUESTO</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Nombre Descuento *</div>
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Código Descuento *</div>
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Porcentaje *</div>
+            <div style="background:var(--blue-light); border:1.5px solid var(--blue-mid); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--blue); font-weight:500;">Tipo * · A / B / C  ← NUEVO</div>
+            <div style="background:var(--blue-light); border:1.5px solid var(--blue-mid); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--blue); font-weight:500;">Vigencia en meses (si Tipo A) ← NUEVO</div>
+            <div style="background:var(--blue-light); border:1.5px solid var(--blue-mid); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--blue); font-weight:500;">Canal · CRM / Tienda / Ambos ← NUEVO</div>
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Fecha Inicio *</div>
+            <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--gray-text);">Fecha Final *</div>
+          </div>
+          <div style="font-size:11px; color:var(--green); margin-top:8px;">✓ Tipo define comportamiento automático</div>
+        </div>
+      </div>
+
+      <!-- TIENDA HOY vs PROPUESTO -->
+      <div>
+        <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray-text); margin-bottom:10px;">Tienda — Checkout con cupón</div>
+
+        <div style="background:var(--red-light); border:0.5px solid var(--red-mid); border-radius:var(--radius); padding:12px; margin-bottom:8px;">
+          <div style="font-size:10px; font-weight:600; color:var(--red); font-family:'DM Mono',monospace; margin-bottom:8px;">HOY</div>
+          <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:8px; padding:10px;">
+            <div style="font-size:11px; font-weight:600; margin-bottom:8px; color:var(--navy);">Confirmar compra</div>
+            <div style="display:flex; align-items:center; gap:6px; background:var(--green-light); border:0.5px solid var(--green-mid); border-radius:6px; padding:6px 10px; margin-bottom:6px;">
+              <span style="font-size:12px; color:var(--green); font-weight:500;">KAMDIG30</span>
+              <span style="font-size:11px; color:var(--green);">✕</span>
+            </div>
+            <div style="font-size:11px; color:var(--gray-text); display:flex; justify-content:space-between; padding:2px 0;"><span>Subtotal</span><span>82.2 UF</span></div>
+            <div style="font-size:11px; color:var(--green); display:flex; justify-content:space-between; padding:2px 0;"><span>Descuento</span><span>-24.66 UF</span></div>
+            <div style="font-size:11px; color:var(--gray-text); display:flex; justify-content:space-between; padding:2px 0;"><span>Impuesto</span><span>10.93 UF</span></div>
+          </div>
+          <div style="font-size:11px; color:var(--red); margin-top:8px;">✗ Usuario no sabe si el dscto. persiste</div>
+        </div>
+
+        <div style="background:var(--green-light); border:0.5px solid var(--green-mid); border-radius:var(--radius); padding:12px;">
+          <div style="font-size:10px; font-weight:600; color:var(--green); font-family:'DM Mono',monospace; margin-bottom:8px;">PROPUESTO</div>
+          <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:8px; padding:10px;">
+            <div style="font-size:11px; font-weight:600; margin-bottom:8px; color:var(--navy);">Confirmar compra</div>
+            <div style="background:var(--green-light); border:0.5px solid var(--green-mid); border-radius:6px; padding:6px 10px; margin-bottom:6px;">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:12px; color:var(--green); font-weight:500;">KAMDIG30</span>
+                <span style="font-size:10px; background:var(--green); color:#fff; padding:1px 7px; border-radius:20px;">Tipo B · Permanente</span>
+              </div>
+              <div style="font-size:11px; color:var(--green); margin-top:3px;">Este descuento se mantiene en tu contrato</div>
+            </div>
+            <div style="font-size:11px; color:var(--gray-text); display:flex; justify-content:space-between; padding:2px 0;"><span>Subtotal</span><span>82.2 UF</span></div>
+            <div style="font-size:11px; color:var(--green); display:flex; justify-content:space-between; padding:2px 0;"><span>Descuento (permanente)</span><span>-24.66 UF</span></div>
+            <div style="font-size:11px; color:var(--gray-text); display:flex; justify-content:space-between; padding:2px 0;"><span>Impuesto</span><span>10.93 UF</span></div>
+            <div style="font-size:11px; font-weight:600; color:var(--navy); display:flex; justify-content:space-between; padding:4px 0 0; border-top:0.5px solid var(--gray-border); margin-top:4px;"><span>Total recurrente</span><span>68.47 UF</span></div>
+          </div>
+          <div style="font-size:11px; color:var(--green); margin-top:8px;">✓ Usuario sabe qué tipo de descuento tiene</div>
+        </div>
+      </div>
+
+      <!-- CRM HOY (ya funciona) -->
+      <div>
+        <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray-text); margin-bottom:10px;">CRM — Ya tiene el modelo de períodos</div>
+
+        <div style="background:var(--blue-light); border:1.5px solid var(--blue-mid); border-radius:var(--radius); padding:12px; margin-bottom:8px;">
+          <div style="font-size:10px; font-weight:600; color:var(--blue); font-family:'DM Mono',monospace; margin-bottom:8px;">HOY · BASE PARA HOMOLOGAR</div>
+          <div style="background:#fff; border:0.5px solid var(--gray-border); border-radius:8px; padding:10px;">
+            <div style="font-size:11px; font-weight:600; margin-bottom:8px; color:var(--navy);">Calculadora de Mensualidades</div>
+            <div style="font-size:10px; font-weight:600; color:var(--gray-text); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">Meses adelantados</div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-bottom:8px;">
+              <div style="background:var(--blue); color:#fff; border-radius:6px; padding:8px 4px; text-align:center;">
+                <div style="font-size:14px; font-weight:600;">3</div>
+                <div style="font-size:10px;">meses</div>
+                <div style="font-size:10px; background:rgba(255,255,255,0.2); border-radius:10px; padding:1px 4px; margin-top:2px;">2% desc.</div>
+              </div>
+              <div style="background:var(--gray-bg); border:0.5px solid var(--gray-border); border-radius:6px; padding:8px 4px; text-align:center;">
+                <div style="font-size:14px; font-weight:600; color:var(--navy);">6</div>
+                <div style="font-size:10px; color:var(--gray-text);">meses</div>
+                <div style="font-size:10px; color:var(--green); background:var(--green-light); border-radius:10px; padding:1px 4px; margin-top:2px;">4% desc.</div>
+              </div>
+              <div style="background:var(--gray-bg); border:0.5px solid var(--gray-border); border-radius:6px; padding:8px 4px; text-align:center;">
+                <div style="font-size:14px; font-weight:600; color:var(--navy);">12</div>
+                <div style="font-size:10px; color:var(--gray-text);">meses</div>
+                <div style="font-size:10px; color:var(--green); background:var(--green-light); border-radius:10px; padding:1px 4px; margin-top:2px;">8% desc.</div>
+              </div>
+            </div>
+            <div style="font-size:11px; color:var(--gray-text); border-top:0.5px solid var(--gray-border); padding-top:6px;">Descuento por meses adelantados se aplica y queda en el contrato</div>
+          </div>
+          <div style="font-size:11px; color:var(--blue); margin-top:8px;">✓ Modelo de períodos ya operativo en CRM</div>
+        </div>
+
+        <div style="background:var(--amber-light); border:0.5px solid #F0D080; border-radius:var(--radius); padding:12px;">
+          <div style="font-size:10px; font-weight:600; color:var(--amber); font-family:'DM Mono',monospace; margin-bottom:6px;">LO QUE FALTA</div>
+          <ul style="font-size:12px; color:var(--text); line-height:1.8; padding-left:14px;">
+            <li style="list-style:disc;">Clasificar estos descuentos de período como Tipo A o B según corresponda</li>
+            <li style="list-style:disc;">Replicar el selector 3/6/12 meses en la tienda digital</li>
+            <li style="list-style:disc;">Mostrar el tipo de descuento en ambos canales al usuario</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="alert alert-blue">
+      <span class="alert-icon">🔗</span>
+      <div>
+        <div class="alert-title">Regla de homologación propuesta</div>
+        <div class="alert-body">Un cupón aplica únicamente bajo el mismo RUT. No es transferible ni acumulable entre distintos RUT. El tipo del cupón (A/B/C) determina su comportamiento en renovación de forma automática — sin intervención manual del equipo de renovaciones.</div>
+      </div>
+    </div>
+
+  </div>
+</div>`;
+  footer.parentNode.insertBefore(s07, footer);
+});
+</script>
